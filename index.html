@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- AGVProd v3.1 · 2026-12-29 · ТЗ v2 -->
+<!-- AGVProd v3.2 · 2026-12-29 · орбиты деталей объектива -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AGVProd — продакшн полного цикла: видео, фото и AI-контент</title>
@@ -360,6 +360,24 @@
     }
 
     .lens-svg { width: 100%; height: 100%; overflow: visible; }
+    /* v3.2: детали объектива ярче и сочнее */
+    .lens-svg [stroke="rgba(244,242,236,0.4)"] { stroke: rgba(250,248,242,0.95); }
+    .lens-svg [stroke="rgba(244,242,236,0.32)"] { stroke: rgba(250,248,242,0.85); }
+    .lens-svg [stroke="rgba(244,242,236,0.3)"] { stroke: rgba(250,248,242,0.9); }
+    .lens-svg [stroke="rgba(244,242,236,0.30)"] { stroke: rgba(250,248,242,0.82); }
+    .lens-svg [stroke="rgba(244,242,236,0.28)"] { stroke: rgba(250,248,242,0.8); }
+    .lens-svg [stroke="rgba(244,242,236,0.22)"] { stroke: rgba(250,248,242,0.72); }
+    .lens-svg [stroke="rgba(244,242,236,0.2)"] { stroke: rgba(250,248,242,0.68); }
+    .lens-svg [stroke="rgba(244,242,236,0.18)"] { stroke: rgba(250,248,242,0.6); }
+    .lens-svg [stroke="rgba(244,242,236,0.14)"] { stroke: rgba(250,248,242,0.5); }
+    .lens-svg [stroke="rgba(244,242,236,0.12)"] { stroke: rgba(250,248,242,0.5); }
+    .lens-svg [stroke="rgba(244,242,236,0.1)"] { stroke: rgba(250,248,242,0.45); }
+    .lens-svg [stroke="rgba(224,72,38,0.35)"] { stroke: rgba(255,96,58,0.95); }
+    .lens-svg [fill="rgba(244,242,236,0.55)"] { fill: rgba(250,248,242,0.95); }
+    .lens-svg [fill="rgba(244,242,236,0.82)"] { fill: #FAF8F2; }
+    .lens-svg [stroke="#E04826"], .lens-svg [fill="#E04826"] { filter: drop-shadow(0 0 3px rgba(255,90,50,0.75)); }
+    .lens-svg #ringOuter, .lens-svg #ringInner, .lens-svg #lensRim { filter: drop-shadow(0 0 2.5px rgba(244,242,236,0.28)); }
+    .orbit-blade { filter: drop-shadow(0 0 3px rgba(244,242,236,0.25)); }
 
     .lens-rot { transform-box: view-box; transform-origin: 300px 300px; will-change: transform; }
 
@@ -1460,48 +1478,14 @@
     }
 
 
-    /* v3.1: объектив — крупный фон в левой части первого экрана, нижний слой под текстом (ТЗ v2, п. 5) */
+    /* v3.2: объектив на своём месте справа (как до v3.1); детали разлетаются по орбитам при открытии
+       и собираются обратно при первом движении. Объектив — нижний слой под текстом. */
     .hero { overflow: hidden; }
-    .hero-grid { z-index: 1; }
-    .hero-visual {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      display: block;
-      pointer-events: none;
-    }
-    .hero-visual .lens-stage {
-      position: absolute;
-      left: var(--lens-left, -6%);
-      top: var(--lens-top, 50%);
-      width: var(--lens-size, 70%);
-      max-width: none;
-      margin: 0;
-      opacity: 0.5;
-      z-index: 0;
-      pointer-events: auto;
-    }
-    .hero-visual .lens-stage.is-intro {
-      z-index: 95;
-      opacity: 1;
-    }
+    .hero-visual { position: relative; z-index: 0; }
     .hero-copy { z-index: 2; }
-    .hero-copy::before {
-      content: '';
-      position: absolute;
-      z-index: -1;
-      inset: -36px -64px -36px -48px;
-      pointer-events: none;
-      background: radial-gradient(ellipse at 30% 50%, rgba(38, 42, 48, 0.78) 0%, rgba(38, 42, 48, 0.55) 48%, rgba(38, 42, 48, 0) 78%);
-    }
-    .hero-lead { color: #D3D6DC; }
-    @media (max-width: 1024px) {
-      .hero-visual .lens-stage { opacity: 0.42; }
-      .hero-copy::before {
-        inset: -28px -24px -28px -24px;
-        background: radial-gradient(ellipse at 40% 45%, rgba(38, 42, 48, 0.82) 0%, rgba(38, 42, 48, 0.62) 55%, rgba(38, 42, 48, 0.15) 100%);
-      }
-    }
+    .hero-copy .hero-title, .hero-copy .hero-subtitle, .hero-copy .hero-lead, .hero-copy .hero-kicker { text-shadow: 0 0 14px rgba(24, 27, 32, 0.85), 0 1px 3px rgba(24, 27, 32, 0.7); }
+    .orbit-blade { opacity: 0; }
+    .orbit-trace { opacity: 0; }
 
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
@@ -1626,6 +1610,16 @@
                     
                   </defs>
 
+                  <!-- v3.2: следы эллиптических орбит (видны только во время разлёта) -->
+                  <g id="orbitTraces" fill="none" stroke="rgba(250,248,242,0.16)" stroke-width="1" pointer-events="none">
+                    <ellipse class="orbit-trace" data-a="0.62" data-b="0.3" data-tilt="-24" cx="300" cy="300" rx="10" ry="10" />
+                    <ellipse class="orbit-trace" data-a="0.5" data-b="0.22" data-tilt="32" cx="300" cy="300" rx="10" ry="10" />
+                    <ellipse class="orbit-trace" data-a="0.7" data-b="0.4" data-tilt="14" cx="300" cy="300" rx="10" ry="10" />
+                    <ellipse class="orbit-trace" data-a="0.44" data-b="0.26" data-tilt="-48" cx="300" cy="300" rx="10" ry="10" />
+                    <ellipse class="orbit-trace" data-a="0.58" data-b="0.18" data-tilt="52" cx="300" cy="300" rx="10" ry="10" />
+                    <ellipse class="orbit-trace" data-a="0.66" data-b="0.34" data-tilt="-8" cx="300" cy="300" rx="10" ry="10" />
+                  </g>
+
                   <!-- Направляющие сетки и красные риски перекрестия (слетаются с 4 сторон) -->
                   <g id="guideTop">
                     <line x1="300" y1="0" x2="300" y2="56" stroke="rgba(244,242,236,0.14)" stroke-width="1" />
@@ -1710,7 +1704,7 @@
                   </g>
 
                   <!-- Корпус объектива -->
-                  <g id="lensBody" clip-path="url(#lensCircle)">
+                  <g id="lensBody">
                     <circle cx="300" cy="300" r="244" fill="#1E2227" />
 
                     <!-- ВНУТРЕННЕЕ КОЛЬЦО (вращается против часовой) -->
@@ -1775,6 +1769,16 @@
                       <text x="311" y="104" fill="#F4F2EC" font-size="13" letter-spacing="2.2">REC</text>
                       <text x="300" y="512" fill="rgba(244,242,236,0.82)" font-size="13" letter-spacing="1.4">35mm · f/1.4 · 24fps</text>
                     </g>
+                  </g>
+
+                  <!-- v3.2: лепестки диафрагмы для разлёта по орбитам (в собранном виде скрыты) -->
+                  <g id="orbitBlades" pointer-events="none">
+                    <path class="orbit-blade" data-rot="0" data-a="0.62" data-b="0.3" data-tilt="-24" data-speed="0.62" data-dir="1" d="M 118 14 Q 300 -16 482 14 L 470 40 Q 300 12 130 40 Z" fill="#262B32" stroke="rgba(250,248,242,0.85)" stroke-width="1.4" />
+                    <path class="orbit-blade" data-rot="60" data-a="0.5" data-b="0.22" data-tilt="32" data-speed="0.8" data-dir="-1" d="M 118 14 Q 300 -16 482 14 L 470 40 Q 300 12 130 40 Z" fill="#262B32" stroke="rgba(250,248,242,0.85)" stroke-width="1.4" />
+                    <path class="orbit-blade" data-rot="120" data-a="0.7" data-b="0.4" data-tilt="14" data-speed="0.5" data-dir="1" d="M 118 14 Q 300 -16 482 14 L 470 40 Q 300 12 130 40 Z" fill="#262B32" stroke="rgba(250,248,242,0.85)" stroke-width="1.4" />
+                    <path class="orbit-blade" data-rot="180" data-a="0.44" data-b="0.26" data-tilt="-48" data-speed="0.92" data-dir="-1" d="M 118 14 Q 300 -16 482 14 L 470 40 Q 300 12 130 40 Z" fill="#262B32" stroke="rgba(250,248,242,0.85)" stroke-width="1.4" />
+                    <path class="orbit-blade" data-rot="240" data-a="0.58" data-b="0.18" data-tilt="52" data-speed="0.7" data-dir="1" d="M 118 14 Q 300 -16 482 14 L 470 40 Q 300 12 130 40 Z" fill="#262B32" stroke="rgba(250,248,242,0.85)" stroke-width="1.4" />
+                    <path class="orbit-blade" data-rot="300" data-a="0.66" data-b="0.34" data-tilt="-8" data-speed="0.58" data-dir="-1" d="M 118 14 Q 300 -16 482 14 L 470 40 Q 300 12 130 40 Z" fill="#262B32" stroke="rgba(250,248,242,0.85)" stroke-width="1.4" />
                   </g>
 
                   <!-- Обод объектива -->
@@ -2267,9 +2271,10 @@
       window.__lensState = lensState;
 
       function setRing(el, angle, tx, ty) {
+        // v3.2: rotate() без центра — центр задаёт CSS transform-origin: 300px 300px (форма rotate(a 300 300) смещала метки)
         var t = (tx || ty)
-          ? 'translate(' + (tx || 0).toFixed(2) + ' ' + (ty || 0).toFixed(2) + ') rotate(' + angle.toFixed(2) + ' 300 300)'
-          : 'rotate(' + angle.toFixed(2) + ' 300 300)';
+          ? 'translate(' + (tx || 0).toFixed(2) + ' ' + (ty || 0).toFixed(2) + ') rotate(' + angle.toFixed(2) + ')'
+          : 'rotate(' + angle.toFixed(2) + ')';
         el.setAttribute('transform', t);
         el.setAttribute('data-angle', angle.toFixed(2));
       }
@@ -2306,82 +2311,132 @@
       function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
       function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
-      // Полноэкранный старт (FLIP): замеряем конечное положение в углу и стартуем из центра экрана в крупном масштабе
-
-      /* v3.1: конечное положение объектива — левая часть первого экрана, крупным фоном под текстом */
-      var heroSection = document.querySelector('.hero');
-      function placeLens() {
-        if (!lensStage || !heroSection) return;
-        var hr = heroSection.getBoundingClientRect();
-        var W = hr.width, H = hr.height;
-        var size, cx, cy;
-        if (window.innerWidth > 1024) {
-          size = Math.max(H * 1.04, W * 0.5);
-          cx = W * 0.25;
-          cy = H * 0.5;
-        } else {
-          var copy = document.querySelector('.hero-copy').getBoundingClientRect();
-          size = Math.max(W * 1.12, Math.min(H * 0.98, W * 1.5));
-          cx = W * 0.5;
-          cy = (copy.top - hr.top) + copy.height * (window.innerWidth <= 480 ? 0.34 : 0.46);
-        }
-        lensStage.style.setProperty('--lens-size', size.toFixed(1) + 'px');
-        lensStage.style.setProperty('--lens-left', (cx - size / 2).toFixed(1) + 'px');
-        lensStage.style.setProperty('--lens-top', (cy - size / 2).toFixed(1) + 'px');
-      }
-      placeLens();
-      window.addEventListener('resize', placeLens);
-
-      var introCfg = { active: false, dx: 0, dy: 0, scale: 1 };
+      // v3.2: орбитальный разлёт деталей объектива при открытии и сборка при первом движении
       var startTime = null;
-      var introOuter = -220; // увеличенная амплитуда вращения
+      var introOuter = -220;
       var introInner = 260;
 
-      function initFullscreenIntro() {
-        if (!lensStage || reducedMotion || (window.scrollY || 0) > 100) {
-          lensState.introDone = true;
-          lensState.introPhase = 'done';
-          return;
-        }
-        placeLens();
-        var rect = lensStage.getBoundingClientRect();
-        if (!rect.width || !rect.height) {
-          lensState.introDone = true;
-          return;
-        }
-        var vw = window.innerWidth;
-        var vh = window.innerHeight;
-        var targetSize = Math.min(vw, vh) * 0.86;
-        var scale = Math.max(1.28, Math.min(2.25, targetSize / rect.width));
-        var dx = (vw / 2) - (rect.left + rect.width / 2);
-        var dy = (vh / 2) - (rect.top + rect.height / 2);
+      var orbitBlades = Array.prototype.slice.call(document.querySelectorAll('.orbit-blade'));
+      var orbitTraces = Array.prototype.slice.call(document.querySelectorAll('.orbit-trace'));
+      var orbit = {
+        mode: 'idle',          // flyout -> orbit -> gather -> done
+        env: 0,                // 0 = собрано, 1 = полный разлёт
+        theta: 0,
+        lastNow: null,
+        gatherStart: 0,
+        gatherFrom: 1,
+        reachX: 600,
+        reachUp: 300,
+        reachDown: 300,
+        parts: []
+      };
+      window.__orbit = orbit;
+      lensState.orbitMode = 'idle';
 
-        introCfg = { active: true, dx: dx, dy: dy, scale: scale };
-        lensStage.classList.add('is-intro');
-        lensStage.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
-        if (lensScrim) {
-          lensScrim.classList.add('is-active');
-          lensScrim.style.opacity = '1';
+      function orbitPart(el, a, b, tiltDeg, speed, dir, kind, rot) {
+        if (!el) return;
+        orbit.parts.push({ el: el, a: a, b: b, tilt: tiltDeg, speed: speed, dir: dir, kind: kind || 'group', rot: rot || 0 });
+        orientPart(orbit.parts[orbit.parts.length - 1]);
+      }
+      orbitPart(ringOuter, 0.50, 0.26, -20, 0.42, 1, 'ringOuter');
+      orbitPart(ringInner, 0.56, 0.22, 28, 0.55, -1, 'ringInner');
+      orbitPart(lensRim, 0.42, 0.30, -40, 0.66, 1);
+      orbitPart(guideTop, 0.60, 0.16, 12, 0.85, -1);
+      orbitPart(guideBottom, 0.46, 0.34, 46, 0.74, 1);
+      orbitPart(guideLeft, 0.36, 0.20, -58, 0.98, -1);
+      orbitPart(guideRight, 0.64, 0.24, 20, 0.60, 1);
+      orbitBlades.forEach(function (el) {
+        orbitPart(el, parseFloat(el.getAttribute('data-a')), parseFloat(el.getAttribute('data-b')),
+          parseFloat(el.getAttribute('data-tilt')), parseFloat(el.getAttribute('data-speed')),
+          parseFloat(el.getAttribute('data-dir')), 'blade', parseFloat(el.getAttribute('data-rot')) || 0);
+      });
+
+      // На узких экранах объектив стоит внизу по центру: разворачиваем орбиты вверх, в видимую часть экрана
+      function orientPart(p) {
+        var tilt = (p.tilt + (orbit.narrow ? 90 : 0)) * Math.PI / 180;
+        p.cos = Math.cos(tilt); p.sin = Math.sin(tilt);
+      }
+      function measureOrbit() {
+        if (!lensStage) return;
+        var r = lensStage.getBoundingClientRect();
+        if (!r.width) return;
+        var narrow = window.innerWidth <= 1024;
+        if (narrow !== orbit.narrow) { orbit.narrow = narrow; orbit.parts.forEach(orientPart); }
+        var k = 600 / r.width; // px -> единицы viewBox
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var vw = window.innerWidth, vh = window.innerHeight;
+        if (narrow) {
+          // объектив внизу: «влево» орбит становится «вверх», поперечная ось — по ширине экрана
+          orbit.reachX = Math.max(260, (cy - vh * 0.10) * k * 0.95);
+          orbit.reachUp = Math.max(200, (cx - vw * 0.04) * k);
+          orbit.reachDown = Math.max(200, (vw * 0.96 - cx) * k);
+        } else {
+          orbit.reachX = Math.max(260, (cx - vw * 0.07) * k);
+          orbit.reachUp = Math.max(220, (cy - 40) * k);
+          orbit.reachDown = Math.max(220, (vh - 30 - cy) * k);
         }
-        lensState.introScale = scale;
-        lensState.introPhase = 'assemble';
+        orbitTraces.forEach(function (t, i) {
+          var a = parseFloat(t.getAttribute('data-a')), b = parseFloat(t.getAttribute('data-b'));
+          var tilt = parseFloat(t.getAttribute('data-tilt'));
+          var rx = a * orbit.reachX * (0.8 + 0.08 * i);
+          var ry = b * (orbit.reachUp + orbit.reachDown) * 0.9;
+          t.setAttribute('rx', rx.toFixed(1));
+          t.setAttribute('ry', ry.toFixed(1));
+          // центр эллипса смещён так, чтобы орбита проходила через объектив справа
+          var ex = rx * 0.55;
+          t.setAttribute('transform', 'rotate(' + tilt + ' 300 300) translate(' + (-ex).toFixed(1) + ' 0)');
+        });
       }
 
-      function finishIntro() {
-        if (!introCfg.active) return;
-        introCfg.active = false;
-        lensState.introDone = true;
-        lensState.introScale = 1;
-        lensState.introPhase = 'done';
-        if (lensStage) {
-          lensStage.classList.remove('is-intro');
-          lensStage.style.transform = '';
+      function orbitOffset(p, out) {
+        var th = p.dir * orbit.theta * p.speed;
+        var x = p.a * (Math.cos(th) - 1);
+        var y = p.b * Math.sin(th);
+        var rx = x * p.cos - y * p.sin;
+        var ry = x * p.sin + y * p.cos;
+        if (orbit.narrow) {
+          // узкий экран: длинная ось орбит направлена вверх от объектива
+          out.x = rx * (rx >= 0 ? orbit.reachDown : orbit.reachUp) * 1.15 * orbit.env;
+          out.y = ry * orbit.reachX * orbit.env;
+        } else {
+          out.x = rx * orbit.reachX * orbit.env;
+          var vy = ry >= 0 ? orbit.reachDown : orbit.reachUp;
+          out.y = ry * vy * 1.15 * orbit.env;
         }
-        if (lensScrim) {
-          lensScrim.style.opacity = '0';
-          lensScrim.classList.remove('is-active');
-        }
-        setTranslate(lensBody, 0, 0);
+      }
+
+      var _off = { x: 0, y: 0 };
+      function applyOrbit(outerAngle, innerAngle, aperture) {
+        var e = orbit.env;
+        var bladeEdge = 300 - (8 + Math.max(0, Math.min(1, aperture)) * 142);
+        orbit.parts.forEach(function (p) {
+          orbitOffset(p, _off);
+          var ox = _off.x, oy = _off.y;
+          if (p.kind === 'ringOuter') {
+            p.el.setAttribute('transform', 'translate(' + ox.toFixed(2) + ' ' + oy.toFixed(2) + ') rotate(' + outerAngle.toFixed(2) + ')');
+          } else if (p.kind === 'ringInner') {
+            p.el.setAttribute('transform', 'translate(' + ox.toFixed(2) + ' ' + oy.toFixed(2) + ') rotate(' + innerAngle.toFixed(2) + ')');
+          } else if (p.kind === 'blade') {
+            p.el.setAttribute('transform', 'translate(' + ox.toFixed(2) + ' ' + oy.toFixed(2) + ') rotate(' + p.rot + ' 300 300) translate(0 ' + bladeEdge.toFixed(2) + ')');
+          } else {
+            setTranslate(p.el, ox, oy);
+          }
+        });
+        var bladeShow = Math.min(1, e * 4);
+        orbitBlades.forEach(function (b) { b.style.opacity = bladeShow.toFixed(3); });
+        blades.forEach(function (b) { b.style.opacity = (1 - bladeShow).toFixed(3); });
+        var traceShow = Math.min(1, e * 1.6) * 0.9;
+        orbitTraces.forEach(function (t) { t.style.opacity = traceShow.toFixed(3); });
+      }
+
+      function clearOrbit() {
+        orbit.env = 0;
+        orbit.parts.forEach(function (p) {
+          if (p.kind === 'blade') p.el.style.opacity = '0';
+        });
+        orbitBlades.forEach(function (b) { b.style.opacity = '0'; });
+        blades.forEach(function (b) { b.style.opacity = ''; });
+        orbitTraces.forEach(function (t) { t.style.opacity = '0'; });
         setTranslate(lensRim, 0, 0);
         setTranslate(guideTop, 0, 0);
         setTranslate(guideBottom, 0, 0);
@@ -2389,55 +2444,88 @@
         setTranslate(guideRight, 0, 0);
       }
 
+      var orbitEvents = ['wheel', 'scroll', 'keydown'];
+      var scrollKeys = { ArrowDown: 1, ArrowUp: 1, PageDown: 1, PageUp: 1, ' ': 1, Spacebar: 1, Home: 1, End: 1 };
+      var touchStartY = null;
+      function onFirstMove(ev) {
+        if (orbit.mode === 'done' || orbit.mode === 'gather') return;
+        if (ev.type === 'keydown' && !scrollKeys[ev.key]) return;
+        startGather();
+      }
+      function onTouchStart(ev) { touchStartY = ev.touches && ev.touches[0] ? ev.touches[0].clientY : null; }
+      function onTouchMove(ev) {
+        if (touchStartY === null) return;
+        var y = ev.touches && ev.touches[0] ? ev.touches[0].clientY : touchStartY;
+        if (Math.abs(y - touchStartY) > 6) startGather();
+      }
+      function armOrbitTriggers() {
+        orbitEvents.forEach(function (n) { window.addEventListener(n, onFirstMove, { passive: true }); });
+        window.addEventListener('touchstart', onTouchStart, { passive: true });
+        window.addEventListener('touchmove', onTouchMove, { passive: true });
+      }
+      function disarmOrbitTriggers() {
+        orbitEvents.forEach(function (n) { window.removeEventListener(n, onFirstMove); });
+        window.removeEventListener('touchstart', onTouchStart);
+        window.removeEventListener('touchmove', onTouchMove);
+      }
+      function startGather() {
+        if (orbit.mode === 'done' || orbit.mode === 'gather') return;
+        orbit.mode = 'gather';
+        orbit.gatherStart = performance.now();
+        orbit.gatherFrom = orbit.env;
+        lensState.orbitMode = 'gather';
+        disarmOrbitTriggers();
+      }
+
+      function updateOrbit(now) {
+        if (orbit.lastNow === null) orbit.lastNow = now;
+        var dt = Math.min(0.05, (now - orbit.lastNow) / 1000);
+        orbit.lastNow = now;
+        var t = (now - startTime) / 1000;
+        if (orbit.mode === 'flyout' || orbit.mode === 'orbit') {
+          // разлёт за ~1.6 с после короткой паузы 0.25 с, дальше детали идут по орбитам
+          var fp = Math.max(0, Math.min(1, (t - 0.25) / 1.6));
+          orbit.env = easeInOutCubic(fp);
+          orbit.theta += dt * 0.95;
+          if (fp >= 1) orbit.mode = 'orbit';
+        } else if (orbit.mode === 'gather') {
+          var gp = Math.min(1, (now - orbit.gatherStart) / 1300);
+          orbit.env = orbit.gatherFrom * (1 - easeInOutCubic(gp));
+          orbit.theta += dt * 0.95 * (1 - gp);
+          if (gp >= 1) {
+            orbit.mode = 'done';
+            clearOrbit();
+          }
+        }
+        lensState.orbitMode = orbit.mode;
+        lensState.orbitEnv = orbit.env;
+      }
+
       function lensFrame(now) {
         if (startTime === null) startTime = now;
         var t = (now - startTime) / 1000;
         var y = window.scrollY || window.pageYOffset || 0;
 
-        // Фаза 1 (0..1.05s): элементы слетаются с разных сторон, кольца вращаются с большей амплитудой
-        var assembleP = easeOutCubic(Math.min(1, t / 1.05));
-        var invA = 1 - assembleP;
-
-        // Фаза 2 (0.85..2.15s): объектив плавно перелетает с полного экрана в своё место в правом углу
-        if (introCfg.active) {
-          if (t < 0.85) {
-            lensState.introPhase = 'assemble';
-            lensState.introScale = introCfg.scale;
-          } else if (t < 2.15) {
-            lensState.introPhase = 'dock';
-            var dockP = easeInOutCubic((t - 0.85) / 1.30);
-            var curDx = introCfg.dx * (1 - dockP);
-            var curDy = introCfg.dy * (1 - dockP);
-            var curScale = 1 + (introCfg.scale - 1) * (1 - dockP);
-            lensStage.style.transform = 'translate(' + curDx.toFixed(1) + 'px, ' + curDy.toFixed(1) + 'px) scale(' + curScale.toFixed(3) + ')';
-            if (lensScrim) lensScrim.style.opacity = (1 - Math.min(1, dockP * 1.15)).toFixed(3);
-            lensState.introScale = curScale;
-          } else {
-            finishIntro();
-          }
-
-          // Слетание элементов с разных сторон
-          setTranslate(guideTop, 0, -150 * invA);
-          setTranslate(guideBottom, 0, 150 * invA);
-          setTranslate(guideLeft, -150 * invA, 0);
-          setTranslate(guideRight, 150 * invA, 0);
-          setTranslate(lensRim, 130 * invA, -110 * invA);
-          setTranslate(lensBody, -110 * invA, 95 * invA);
-        }
-
         // Кольца: стартовый доворот с увеличенной амплитудой + противовращение от скролла
         var spinP = easeOutCubic(Math.min(1, t / 1.95));
         lensState.outer = introOuter * (1 - spinP) + y * 0.09;
         lensState.inner = introInner * (1 - spinP) - y * 0.13;
-        setRing(ringOuter, lensState.outer, introCfg.active ? -135 * invA : 0, introCfg.active ? -85 * invA : 0);
-        setRing(ringInner, lensState.inner, introCfg.active ? 140 * invA : 0, introCfg.active ? 105 * invA : 0);
 
         // Диафрагма: старт почти закрыта -> раскрытие, затем мягкое «дыхание», скролл и наведение
         var openIntro = 0.04 + (0.62 - 0.04) * spinP;
         var breath = t > 2.15 ? Math.sin((t - 2.15) * 0.9) * 0.07 : 0;
         var scrollWave = Math.sin(y / 260) * 0.2;
         hoverBoost += (hoverTarget - hoverBoost) * 0.08;
-        setAperture(openIntro + breath + scrollWave * spinP + hoverBoost);
+        var aperture = openIntro + breath + scrollWave * spinP + hoverBoost;
+
+        if (orbit.mode !== 'done') {
+          updateOrbit(now);
+          applyOrbit(lensState.outer, lensState.inner, aperture);
+        } else {
+          setRing(ringOuter, lensState.outer, 0, 0);
+          setRing(ringInner, lensState.inner, 0, 0);
+        }
+        setAperture(aperture);
 
         window.requestAnimationFrame(lensFrame);
       }
@@ -2449,8 +2537,23 @@
           setAperture(0.62);
           lensState.introDone = true;
           lensState.introPhase = 'done';
+          orbit.mode = 'done';
+          lensState.orbitMode = 'done';
+          clearOrbit();
         } else {
-          initFullscreenIntro();
+          lensState.introDone = true;
+          lensState.introPhase = 'done';
+          if ((window.scrollY || 0) > 40) {
+            orbit.mode = 'done';
+            lensState.orbitMode = 'done';
+            clearOrbit();
+          } else {
+            orbit.mode = 'flyout';
+            lensState.orbitMode = 'flyout';
+            measureOrbit();
+            window.addEventListener('resize', measureOrbit);
+            armOrbitTriggers();
+          }
           setAperture(0.04);
           window.requestAnimationFrame(lensFrame);
         }
