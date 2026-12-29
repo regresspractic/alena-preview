@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- AGVProd v3 · 2026-12-29 -->
+<!-- AGVProd v3.1 · 2026-12-29 · ТЗ v2 -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AGVProd — продакшн полного цикла в Москве: видео, фото и AI-контент</title>
-  <meta name="description" content="AGVProd (Москва) — студия визуальных эффектов и креативного продакшна полного цикла: Creative video, Photo, AI generation и адаптация контента для бизнеса и брендов.">
+  <title>AGVProd — продакшн полного цикла: видео, фото и AI-контент</title>
+  <meta name="description" content="AGVProd — студия визуальных эффектов и креативного продакшна полного цикла: Creative video, Photo, AI generation и адаптация контента для бизнеса и брендов.">
   <style>
     :root {
       --bg: #262A30;
@@ -1459,6 +1459,50 @@
       .usp-card { padding: 20px 18px; }
     }
 
+
+    /* v3.1: объектив — крупный фон в левой части первого экрана, нижний слой под текстом (ТЗ v2, п. 5) */
+    .hero { overflow: hidden; }
+    .hero-grid { z-index: 1; }
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+    }
+    .hero-visual .lens-stage {
+      position: absolute;
+      left: var(--lens-left, -6%);
+      top: var(--lens-top, 50%);
+      width: var(--lens-size, 70%);
+      max-width: none;
+      margin: 0;
+      opacity: 0.5;
+      z-index: 0;
+      pointer-events: auto;
+    }
+    .hero-visual .lens-stage.is-intro {
+      z-index: 95;
+      opacity: 1;
+    }
+    .hero-copy { z-index: 2; }
+    .hero-copy::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: -36px -64px -36px -48px;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 30% 50%, rgba(38, 42, 48, 0.78) 0%, rgba(38, 42, 48, 0.55) 48%, rgba(38, 42, 48, 0) 78%);
+    }
+    .hero-lead { color: #D3D6DC; }
+    @media (max-width: 1024px) {
+      .hero-visual .lens-stage { opacity: 0.42; }
+      .hero-copy::before {
+        inset: -28px -24px -28px -24px;
+        background: radial-gradient(ellipse at 40% 45%, rgba(38, 42, 48, 0.82) 0%, rgba(38, 42, 48, 0.62) 55%, rgba(38, 42, 48, 0.15) 100%);
+      }
+    }
+
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1505,10 +1549,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand-wrap">
-        <a href="#top" class="brand-mark" aria-label="AGVProd — на главную">AGV<span>Prod</span></a>
-        <span class="brand-city">Москва</span>
-      </div>
+      <a href="#top" class="brand-mark" aria-label="AGVProd — на главную">AGV<span>Prod</span></a>
 
       <nav class="nav-desktop" aria-label="Основная навигация">
         <a href="#portfolio" class="nav-link">Портфолио</a>
@@ -1545,9 +1586,9 @@
             <div class="hero-copy">
               <p class="hero-kicker">
                 <span class="rec-dot" aria-hidden="true"></span>
-                <span>МОСКВА · CREATIVE VIDEO · PHOTO · AI</span>
+                <span>CREATIVE VIDEO · PHOTO · AI GENERATION · ADAPTATION</span>
               </p>
-              <h1 class="hero-title">AGV<span class="brand-accent">Prod</span><span class="sr-only"> — студия визуальных эффектов и креативного продакшна полного цикла, Москва</span></h1>
+              <h1 class="hero-title">AGV<span class="brand-accent">Prod</span><span class="sr-only"> — студия визуальных эффектов и креативного продакшна полного цикла</span></h1>
               <div class="hero-accent-line" aria-hidden="true"></div>
               <p class="hero-subtitle">Студия визуальных эффектов и креативного продакшна полного цикла</p>
               <div class="hero-spectrum" aria-label="Направления">
@@ -1556,10 +1597,10 @@
                 <span>AI generation</span>
                 <span>Adaptation</span>
               </div>
-              <!-- ASTRA: финальный оффер первого экрана по семантическому ядру -->
               <p class="hero-lead">
-                Продакшн полного цикла: видео, фото и AI-контент для бизнеса и брендов в Москве и по всей России.
-                Ведём проект под ключ — от идеи и подбора команды до съёмки, графики и постпродакшна.
+                Продакшн полного цикла: видео, фото и AI-контент для бизнеса и брендов.
+                <!-- ASTRA: текст «Ведём проект под ключ: от идеи и подбора команды до съёмки, графики и постпродакшна» — переформулирует Астра, пока оставлен -->
+                Ведём проект под ключ: от идеи и подбора команды до съёмки, графики и постпродакшна.
               </p>
               <div class="hero-actions">
                 <a href="#portfolio" class="btn-primary">Смотреть работы →</a>
@@ -1946,7 +1987,7 @@
         <div class="about-grid">
           <div>
             <p class="about-manifesto">
-              <span>AGVProd</span> — студия визуальных эффектов и креативного продакшна полного цикла в Москве.
+              <span>AGVProd</span> — студия визуальных эффектов и креативного продакшна полного цикла.
             </p>
             <p class="about-text">
               Основатель AGVProd — Алёна Горшкова. Она прошла на практике все этапы создания визуального
@@ -1970,9 +2011,7 @@
               <span class="usp-kicker">Подход студии · Главное отличие</span>
               <h3 class="usp-title">Команда под вашу задачу</h3>
               <p class="usp-text">
-                Подбираю операторов, режиссёров, монтажёров и художников по графике, чей авторский стиль —
-                динамичный, классический художественный или документальный — подходит именно вашему проекту.
-                Клиент получает правильную команду и точный материал, а каждый автор раскрывается в своей сильной манере.
+                Команда под вашу задачу: подбираю операторов и монтажёров, чей стиль подходит именно вашему проекту.
               </p>
             </div>
           </div>
@@ -2017,11 +2056,6 @@
         <div class="contact-grid">
           <div>
             <div class="contact-card">
-              <div class="contact-row">
-                <span class="contact-label">Город</span>
-                <span class="contact-value">Москва · работаем по всей России</span>
-                <span class="contact-hint">Выездные съёмки и удалённый постпродакшн</span>
-              </div>
               <div class="contact-row">
                 <span class="contact-label">Телефон</span>
                 <span class="contact-value">Будет указан перед публикацией</span>
@@ -2108,7 +2142,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>AGVProd · Москва · Студия визуальных эффектов и креативного продакшна полного цикла</div>
+      <div>AGVProd · Студия визуальных эффектов и креативного продакшна полного цикла</div>
       <div class="footer-links">
         <button type="button" class="policy-trigger" id="openPolicyFooter" style="color: var(--ink-dim);">Политика конфиденциальности</button>
         <a href="#top">Наверх ↑</a>
@@ -2273,6 +2307,31 @@
       function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
       // Полноэкранный старт (FLIP): замеряем конечное положение в углу и стартуем из центра экрана в крупном масштабе
+
+      /* v3.1: конечное положение объектива — левая часть первого экрана, крупным фоном под текстом */
+      var heroSection = document.querySelector('.hero');
+      function placeLens() {
+        if (!lensStage || !heroSection) return;
+        var hr = heroSection.getBoundingClientRect();
+        var W = hr.width, H = hr.height;
+        var size, cx, cy;
+        if (window.innerWidth > 1024) {
+          size = Math.max(H * 1.04, W * 0.5);
+          cx = W * 0.25;
+          cy = H * 0.5;
+        } else {
+          var copy = document.querySelector('.hero-copy').getBoundingClientRect();
+          size = Math.max(W * 1.12, Math.min(H * 0.98, W * 1.5));
+          cx = W * 0.5;
+          cy = (copy.top - hr.top) + copy.height * (window.innerWidth <= 480 ? 0.34 : 0.46);
+        }
+        lensStage.style.setProperty('--lens-size', size.toFixed(1) + 'px');
+        lensStage.style.setProperty('--lens-left', (cx - size / 2).toFixed(1) + 'px');
+        lensStage.style.setProperty('--lens-top', (cy - size / 2).toFixed(1) + 'px');
+      }
+      placeLens();
+      window.addEventListener('resize', placeLens);
+
       var introCfg = { active: false, dx: 0, dy: 0, scale: 1 };
       var startTime = null;
       var introOuter = -220; // увеличенная амплитуда вращения
@@ -2284,6 +2343,7 @@
           lensState.introPhase = 'done';
           return;
         }
+        placeLens();
         var rect = lensStage.getBoundingClientRect();
         if (!rect.width || !rect.height) {
           lensState.introDone = true;
