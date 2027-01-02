@@ -1527,6 +1527,31 @@
     }
     a.contact-value{color:inherit;text-decoration:none}
   a.contact-value:hover{text-decoration:underline}
+    /* Portfolio videos: mixed orientations */
+    #portfolioGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row dense; align-items: start; }
+    #portfolioGrid .work-card { min-width: 0; grid-column: span 2; }
+    #portfolioGrid .work-card.is-vertical { grid-column: span 1; }
+    #portfolioGrid .work-poster { width: 100%; flex: none; }
+    #portfolioGrid .work-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #portfolioGrid .work-body { padding: 20px; width: 100%; }
+    #portfolioGrid .work-title { font-size: 22px; overflow-wrap: anywhere; }
+    #portfolioGrid .work-footer { justify-content: flex-end; padding-top: 10px; margin-top: auto; }
+    .portfolio-more { display: flex; justify-content: center; margin-top: 36px; }
+    .portfolio-more[hidden], .player-case[hidden] { display: none; }
+    .player-card.is-vertical { max-width: 520px; }
+    .player-stage.is-vertical { width: 100%; aspect-ratio: var(--video-ratio, 9 / 16); max-height: 68vh; background: #000; }
+    @media (max-width: 1024px) {
+      #portfolioGrid { gap: 18px; }
+      #portfolioGrid .work-body { padding: 14px 12px; gap: 9px; }
+      #portfolioGrid .work-title { font-size: 19px; }
+      #portfolioGrid .work-card.is-vertical .work-meta { flex-wrap: wrap; gap: 4px; letter-spacing: .04em; }
+    }
+    @media (max-width: 599px) {
+      #portfolioGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+      #portfolioGrid .work-card.is-vertical .work-body { padding: 12px 10px; }
+      #portfolioGrid .work-card.is-vertical .work-title { font-size: 18px; }
+    }
+
 </style>
 </head>
 <body id="top">
@@ -1808,14 +1833,15 @@
         </div>
 
         <div class="filter-bar" role="group" aria-label="Фильтр категорий портфолио">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Все работы <span class="filter-count" data-count="all">6</span></button>
-          <button type="button" class="filter-btn" data-filter="commercial" aria-pressed="false">Реклама и имидж <span class="filter-count" data-count="commercial">1</span></button>
-          <button type="button" class="filter-btn" data-filter="report" aria-pressed="false">Отчётные ролики <span class="filter-count" data-count="report">1</span></button>
-          <button type="button" class="filter-btn" data-filter="vlog" aria-pressed="false">Влоги и тревел <span class="filter-count" data-count="vlog">3</span></button>
-          <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI-контент <span class="filter-count" data-count="ai">1</span></button>
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Все работы <span class="filter-count" data-count="all">56</span></button>
+          <button type="button" class="filter-btn" data-filter="commercial" aria-pressed="false">Реклама и имидж <span class="filter-count" data-count="commercial">18</span></button>
+          <button type="button" class="filter-btn" data-filter="report" aria-pressed="false">Отчётные ролики <span class="filter-count" data-count="report">5</span></button>
+          <button type="button" class="filter-btn" data-filter="vlog" aria-pressed="false">Влоги и тревел <span class="filter-count" data-count="vlog">21</span></button>
+          <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI-контент <span class="filter-count" data-count="ai">12</span></button>
         </div>
 
         <div class="portfolio-grid" id="portfolioGrid"></div>
+        <div class="portfolio-more"><button type="button" class="btn-secondary" id="portfolioMore" aria-controls="portfolioGrid">Показать ещё</button></div>
       </div>
     </section>
 
@@ -2166,7 +2192,7 @@
         <button type="button" class="modal-close" id="closePlayerBtn" aria-label="Закрыть плеер">×</button>
       </div>
       <div class="player-stage" id="playerStage">
-        <video id="playerVideo" playsinline preload="metadata"></video>
+        <video id="playerVideo" playsinline preload="none"></video>
         <div class="preview-reel" aria-hidden="true">
           <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
             <rect width="960" height="540" fill="#101215" />
@@ -2577,214 +2603,99 @@
       }
 
       /* ===== 3. Портфолио =====
-         Формат названия: «Что за ролик — для кого» (или сфера, если клиента нельзя называть).
-         Чтобы обновить работу после получения данных от Алёны, отредактируйте title, techniques,
-         caseStudy (task / solution / result) и src (прямая ссылка на .mp4 из Timeweb S3). */
+         Временные названия взяты из имён файлов. Настоящие названия, техники и факты пришлёт Алёна. */
+      // На agvprod.ru заменить на '/video/'.
+      var VIDEO_BASE = 'https://ch721922.tw1.ru/video/';
       var PORTFOLIO_ITEMS = [
-        {
-          id: 'commercial',
-          category: 'commercial',
-          categoryLabel: 'Реклама и имидж',
-          title: 'Рекламный ролик — [бренд / сфера]',
-          meta: 'Creative video',
-          techniques: ['съёмка', 'монтаж', 'графика'],
-          desc: 'Имиджевый и рекламный ролик для бренда: режиссура, выразительный свет, графика и динамичный монтаж.',
-          caseStudy: {
-            task: [
-              'Показать характер бренда и ключевое предложение продукта',
-              '[уточнить задачу клиента после получения брифа от Алёны]'
-            ],
-            solution: [
-              'Разработка концепции, подбор команды и локации под стиль бренда',
-              'Съёмка, монтаж и графическое оформление под нужные площадки'
-            ],
-            result: [
-              'Готовый ролик и адаптации для рекламных кампаний и соцсетей',
-              '[уточнить применение ролика у клиента]'
-            ]
-          },
-          src: ''
-        },
-        {
-          id: 'report',
-          category: 'report',
-          categoryLabel: 'Отчётные ролики',
-          title: 'Ролик для [бренд] на [форум]',
-          meta: 'Спонсорский отчёт',
-          techniques: ['съёмка', 'аэросъёмка', 'монтаж'],
-          desc: 'Отчётный ролик с крупного форума: съёмка на несколько камер, воздух, интервью спикеров и оперативный монтаж.',
-          caseStudy: {
-            task: [
-              'Показать масштаб и статус форума',
-              'Выполнить ТЗ спонсора точно и в срок'
-            ],
-            solution: [
-              'Неделя съёмок, 3 камеры',
-              'Съёмка с воздуха и интервью спикеров',
-              'Монтаж по ходу форума'
-            ],
-            result: [
-              'Готовый ролик показали на закрытии форума',
-              'Использован в презентации для спонсоров, как отчёт для руководства и как материал для соцсетей'
-            ]
-          },
-          src: ''
-        },
-        {
-          id: 'ai',
-          category: 'ai',
-          categoryLabel: 'AI-контент',
-          title: 'AI-ролик — [бренд / концепт]',
-          meta: 'AI generation',
-          techniques: ['AI', 'графика', 'саунд-дизайн'],
-          desc: 'Генеративные визуальные сцены, креативные концепты и стилизованное видео, созданное с помощью AI-инструментов.',
-          caseStudy: {
-            task: [
-              'Создать выразительный визуальный концепт без ограничений по локациям и реквизиту',
-              '[уточнить задачу проекта]'
-            ],
-            solution: [
-              'Арт-дирекшн, генерация сцен, композитинг и саунд-дизайн',
-              'Сборка финального ролика в едином визуальном стиле бренда'
-            ],
-            result: [
-              'Готовый креативный ролик для запуска и презентации продукта',
-              '[уточнить площадки использования]'
-            ]
-          },
-          src: ''
-        },
-        {
-          id: 'vlog-dubai',
-          category: 'vlog',
-          categoryLabel: 'Влоги и тревел',
-          title: 'Travel vlog: Dubai — [проект]',
-          meta: 'Travel · Vlog',
-          techniques: ['съёмка', 'монтаж', 'цветокоррекция'],
-          desc: 'Динамичный городской тревел-влог: ритм мегаполиса, живая камера и плотный авторский монтаж.',
-          caseStudy: {
-            task: [
-              'Передать атмосферу поездки и живые эмоции без постановочной сухости',
-              '[уточнить цель выпуска]'
-            ],
-            solution: [
-              'Мобильная и камерная съёмка в движении',
-              'Ритмичный монтаж, цветокоррекция и работа со звуком'
-            ],
-            result: [
-              'Цельный выпуск для публикации на площадках проекта',
-              '[уточнить формат использования]'
-            ]
-          },
-          src: ''
-        },
-        {
-          id: 'vlog-morocco',
-          category: 'vlog',
-          categoryLabel: 'Влоги и тревел',
-          title: 'Travel vlog: Morocco — [проект]',
-          meta: 'Travel · Vlog',
-          techniques: ['съёмка', 'монтаж', 'графика'],
-          desc: 'Путевой влог с акцентом на свет, фактуру улиц и живые детали путешествия.',
-          caseStudy: {
-            task: [
-              'Показать фактуру маршрута и настроение путешествия в коротком формате',
-              '[уточнить задачу]'
-            ],
-            solution: [
-              'Документальная съёмка на локациях и работа с естественным светом',
-              'Авторский монтаж, графика и саунд-дизайн'
-            ],
-            result: [
-              'Серия материалов для соцсетей и архива проекта',
-              '[уточнить результат для клиента]'
-            ]
-          },
-          src: ''
-        },
-        {
-          id: 'yakhad',
-          category: 'vlog',
-          categoryLabel: 'Влоги и тревел',
-          title: 'Интервью-серия «Яхад. Лица» — [проект]',
-          meta: 'Vlog · Интервью',
-          techniques: ['съёмка', 'монтаж'],
-          desc: 'Интервью-серия с фокусом на живом голосе, характере героя и честной документальной интонации.',
-          caseStudy: {
-            task: [
-              'Раскрыть героев проекта через честный разговор и документальный портрет',
-              '[уточнить задачу заказчика]'
-            ],
-            solution: [
-              'Режиссура интервью, деликатная работа с героями в кадре',
-              'Сборка серии выпусков в единой драматургии и цвете'
-            ],
-            result: [
-              'Серия выпусков для сообщества и каналов проекта',
-              '[уточнить итог для клиента]'
-            ]
-          },
-          src: ''
-        }
+        {"id": "anons-poezdki-sochi-yakhad-2021", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Анонс поездки Сочи Яхад 2021", "meta": "01:29", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "yahad-thai-sub", "category": "report", "categoryLabel": "Отчётные ролики", "title": "Yahad Thai sub", "meta": "03:26", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "anons-braziliya-2026", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Анонс Бразилия 2026", "meta": "00:46", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "1-den-vlog-dubay-yakhad", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "1 день влог Дубай Яхад", "meta": "01:00", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "progrev-gretsiya", "category": "ai", "categoryLabel": "AI-контент", "title": "Прогрев Греция", "meta": "00:14", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "anons-gretsiya", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Анонс Греция", "meta": "00:41", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "art-for-persai", "category": "ai", "categoryLabel": "AI-контент", "title": "Art for Persai", "meta": "00:12", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "bulyash-reklama-pererabotki-plastika-2021", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Буляш. реклама переработки пластика 2021", "meta": "00:58", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "3-den-vlog-dubay-yakhad", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "3 день влог Дубай яхад", "meta": "00:44", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "reklama-dlya-yakhad", "category": "ai", "categoryLabel": "AI-контент", "title": "Реклама для Яхад", "meta": "00:25", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "anons-novogo-sezona-yakhad-2023", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Анонс нового сезона Яхад 2023", "meta": "01:00", "orientation": "vertical", "width": 720, "height": 1280},
+        {"id": "6-den-vlog-dubay-yakhad", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "6 день влог Дубай яхад", "meta": "00:29", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "otchetnik-braziliya-2026-gorizont", "category": "report", "categoryLabel": "Отчётные ролики", "title": "Отчетник Бразилия 2026 горизонт", "meta": "04:06", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "zastavka-solomon-help", "category": "ai", "categoryLabel": "AI-контент", "title": "Заставка Solomon Help", "meta": "00:44", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "rils-test-metro", "category": "ai", "categoryLabel": "AI-контент", "title": "Рилс тест метро", "meta": "00:10", "orientation": "vertical", "width": 1072, "height": 1920},
+        {"id": "anons-poezdki-v-shankhay", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Анонс поездки в Шанхай", "meta": "00:55", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "aganov-vlad-vlog-dubay", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Аганов Влад влог Дубай", "meta": "00:29", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "spek-persai", "category": "ai", "categoryLabel": "AI-контент", "title": "Спек Persai", "meta": "00:11", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "zastavka-purim", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Заставка Пурим", "meta": "01:39", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "otchetnyy-rolik-dubay-yakhad", "category": "report", "categoryLabel": "Отчётные ролики", "title": "Отчетный ролик Дубай яхад", "meta": "02:27", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "anons-poezdki-turtsiya-yakhad-2022", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Анонс поездки Турция Яхад 2022", "meta": "00:51", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "anons-6-dnya-yakhad-dubay", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Анонс 6 дня яхад Дубай", "meta": "00:14", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "test-vyazannyy-gorod", "category": "ai", "categoryLabel": "AI-контент", "title": "Тест вязанный город", "meta": "00:15", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "anons-poezdki-yuar-yakhad-2023", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Анонс поездки ЮАР Яхад 2023", "meta": "00:55", "orientation": "vertical", "width": 720, "height": 1280},
+        {"id": "rolik-tsentr-dlya-detey-s-osobennostyami", "category": "ai", "categoryLabel": "AI-контент", "title": "Ролик центр для детей с особенностями", "meta": "04:09", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "obuchenie-reklama", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Обучение реклама", "meta": "00:37", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "dedishchev-pasha-dubay-yakhad", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Дедищев Паша Дубай Яхад", "meta": "01:45", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "test-morfing", "category": "ai", "categoryLabel": "AI-контент", "title": "Тест морфинг", "meta": "00:12", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "anpaking-startera", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Анпакинг стартера", "meta": "00:20", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "misha-3-14-fotograf", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Миша фотограф", "meta": "01:48", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "otchetnyy-rolik-marokko-yakhad", "category": "report", "categoryLabel": "Отчётные ролики", "title": "Отчетный ролик Марокко яхад", "meta": "01:49", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "spek-dlya-mars", "category": "ai", "categoryLabel": "AI-контент", "title": "Спек для Mars", "meta": "00:06", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "ravvin-ii", "category": "ai", "categoryLabel": "AI-контент", "title": "Раввин ии", "meta": "01:05", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "merch-novyy-yakhad", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Мерч новый яхад", "meta": "00:15", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "08-09-11-1", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Влог Марокко 08-09.11", "meta": "02:10", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "skvozbab-aganov-blokhina-kosher-boks-yakhad", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Сквозьбаб Аганов Блохина кошер бокс яхад", "meta": "00:32", "orientation": "vertical", "width": 1080, "height": 1350},
+        {"id": "obshchiy-shabbat", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Общий шаббат", "meta": "00:29", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "otchetnyy-rolik-turtsiya-yakhad", "category": "report", "categoryLabel": "Отчётные ролики", "title": "Отчетный ролик Турция Яхад", "meta": "02:11", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "10-11-1", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Влог Марокко 10.11", "meta": "02:09", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "khanuka-vilayt-yakhad", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Ханука вилайт Яхад", "meta": "00:52", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "11-11", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Влог Марокко 11.11", "meta": "02:22", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "12-11-22", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Влог Марокко 12.11.22", "meta": "00:55", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "test-tokio-drift", "category": "ai", "categoryLabel": "AI-контент", "title": "Тест Токио дрифт", "meta": "00:20", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "reklama-loterei-tayland", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Реклама лотереи Тайланд", "meta": "00:39", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "reels-01-2", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Reels", "meta": "00:10", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "alon-muzykant", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Алон музыкант", "meta": "02:52", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "danya-vidyakov-danya-patlakh-tantsovshchiki", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Даня видяков Даня Патлах танцовщики", "meta": "03:38", "orientation": "vertical", "width": 480, "height": 854},
+        {"id": "dasha-blokhina-aktrisa", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Даша Блохина актриса", "meta": "05:10", "orientation": "vertical", "width": 720, "height": 1280},
+        {"id": "reklama-loterei-yakhad-blokhina-2023", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Реклама лотереи Яхад Блохина 2023", "meta": "02:32", "orientation": "horizontal", "width": 1078, "height": 606},
+        {"id": "rolik-uchenyy", "category": "commercial", "categoryLabel": "Реклама и имидж", "title": "Ролик ученый", "meta": "02:46", "orientation": "horizontal", "width": 1920, "height": 1080},
+        {"id": "kostya-borchininov-parikmakher", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Костя Борчининов парикмахер", "meta": "04:47", "orientation": "vertical", "width": 720, "height": 1280},
+        {"id": "lenya-eskin-muzykant", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Леня Эскин Музыкант", "meta": "02:30", "orientation": "vertical", "width": 720, "height": 1280},
+        {"id": "misha-fedoseev-3-14-fotoraf-red-versiya", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Миша Федосеев фотораф ред версия", "meta": "03:15", "orientation": "vertical", "width": 1080, "height": 1920},
+        {"id": "tanya-yuvelir", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Таня ювелир", "meta": "02:38", "orientation": "vertical", "width": 720, "height": 1280},
+        {"id": "tizer-yakhad-litsa", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Тизер яхад.лица", "meta": "00:49", "orientation": "vertical", "width": 720, "height": 1280},
+        {"id": "ester-khudozhnitsa", "category": "vlog", "categoryLabel": "Влоги и тревел", "title": "Эстер художница", "meta": "05:30", "orientation": "vertical", "width": 720, "height": 1280},
       ];
       window.PORTFOLIO_ITEMS = PORTFOLIO_ITEMS;
 
-      // Обновляем счётчики фильтра по реальным данным PORTFOLIO_ITEMS
       document.querySelectorAll('.filter-count[data-count]').forEach(function (el) {
         var key = el.getAttribute('data-count');
-        var count = key === 'all'
-          ? PORTFOLIO_ITEMS.length
-          : PORTFOLIO_ITEMS.filter(function (it) { return it.category === key; }).length;
+        var count = key === 'all' ? PORTFOLIO_ITEMS.length :
+          PORTFOLIO_ITEMS.filter(function (it) { return it.category === key; }).length;
         el.textContent = String(count);
       });
 
-      function posterSvg(item, index) {
-        var num = ('0' + (index + 1)).slice(-2);
-        var label = item.title.toUpperCase();
-        var motif;
-        if (item.category === 'ai') {
-          motif = '<polygon points="320,66 418,123 418,237 320,294 222,237 222,123" fill="none" stroke="rgba(224,72,38,0.28)"/><polygon points="320,96 392,138 392,222 320,264 248,222 248,138" fill="none" stroke="rgba(244,242,236,0.34)"/>';
-        } else if (item.category === 'vlog') {
-          motif = '<g fill="rgba(244,242,236,0.16)"><rect x="44" y="70" width="12" height="16" rx="2"/><rect x="44" y="110" width="12" height="16" rx="2"/><rect x="44" y="150" width="12" height="16" rx="2"/><rect x="44" y="190" width="12" height="16" rx="2"/><rect x="44" y="230" width="12" height="16" rx="2"/><rect x="44" y="270" width="12" height="16" rx="2"/><rect x="584" y="70" width="12" height="16" rx="2"/><rect x="584" y="110" width="12" height="16" rx="2"/><rect x="584" y="150" width="12" height="16" rx="2"/><rect x="584" y="190" width="12" height="16" rx="2"/><rect x="584" y="230" width="12" height="16" rx="2"/><rect x="584" y="270" width="12" height="16" rx="2"/></g><rect x="82" y="50" width="476" height="260" fill="none" stroke="rgba(244,242,236,0.26)"/>';
-        } else if (item.category === 'report') {
-          motif = '<rect x="190" y="106" width="260" height="148" fill="none" stroke="rgba(244,242,236,0.34)" stroke-width="1.2"/><line x1="0" y1="180" x2="640" y2="180" stroke="rgba(244,242,236,0.08)"/>';
-        } else {
-          motif = '<circle cx="320" cy="180" r="72" fill="none" stroke="rgba(244,242,236,0.28)" stroke-width="1.2"/><circle cx="320" cy="180" r="46" fill="none" stroke="#E04826" stroke-width="1.2" stroke-dasharray="6 6"/>';
-        }
-        return '<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">' +
-          '<rect width="640" height="360" fill="#171A1F"/>' +
-          '<g stroke="rgba(244,242,236,0.08)" stroke-width="1"><line x1="213" y1="0" x2="213" y2="360"/><line x1="426" y1="0" x2="426" y2="360"/><line x1="0" y1="120" x2="640" y2="120"/><line x1="0" y1="240" x2="640" y2="240"/></g>' +
-          motif +
-          '<rect x="28" y="28" width="584" height="304" fill="none" stroke="rgba(244,242,236,0.22)" stroke-width="1"/>' +
-          '<path d="M28 58V28H58 M582 28H612V58 M28 302V332H58 M582 332H612V302" fill="none" stroke="#E04826" stroke-width="2"/>' +
-          '<text x="48" y="58" fill="#E04826" font-family="ui-monospace, monospace" font-size="12" letter-spacing="2">● ' + num + '</text>' +
-          '<text x="592" y="58" text-anchor="end" fill="#B8BCC4" font-family="ui-monospace, monospace" font-size="12">' + item.meta.toUpperCase() + '</text>' +
-          '<text x="48" y="314" fill="#F4F2EC" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.2">' + label.slice(0, 38) + '</text>' +
-          '<text x="592" y="314" text-anchor="end" fill="#838994" font-family="ui-monospace, monospace" font-size="12">35MM · 24FPS</text>' +
-          '</svg>';
+      function escapeWork(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+          return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+        });
       }
 
       var grid = document.getElementById('portfolioGrid');
       if (grid) {
-        PORTFOLIO_ITEMS.forEach(function (item, index) {
+        PORTFOLIO_ITEMS.forEach(function (item) {
           var card = document.createElement('button');
           card.type = 'button';
-          card.className = 'work-card';
+          card.className = 'work-card' + (item.orientation === 'vertical' ? ' is-vertical' : ' is-horizontal');
           card.setAttribute('data-category', item.category);
           card.setAttribute('data-id', item.id);
           card.setAttribute('aria-label', 'Смотреть: ' + item.title + ' — ' + item.categoryLabel);
-          var techHtml = (item.techniques || []).map(function (t) {
-            return '<span class="work-tech">' + t + '</span>';
-          }).join('');
           card.innerHTML =
-            '<span class="work-poster" aria-hidden="true">' + posterSvg(item, index) +
+            '<span class="work-poster" aria-hidden="true" style="aspect-ratio:' + item.width + ' / ' + item.height + '">' +
+              '<img data-poster="' + item.id + '.jpg" alt="" loading="lazy" decoding="async" width="' + item.width + '" height="' + item.height + '">' +
               '<span class="work-play"><span><i></i></span></span></span>' +
             '<span class="work-body">' +
-              '<span class="work-meta"><span class="work-badge">' + item.categoryLabel + '</span><span>' + item.meta + '</span></span>' +
-              '<span class="work-title" style="display:block">' + item.title + '</span>' +
-              '<span class="work-desc" style="display:block">' + item.desc + '</span>' +
-              '<span class="work-techs">' + techHtml + '</span>' +
-              '<span class="work-footer"><span class="work-folder">Кейс: задача · решение · результат</span><span class="work-link">▶ Открыть</span></span>' +
+              '<span class="work-meta"><span class="work-badge">' + escapeWork(item.categoryLabel) + '</span><span>' + item.meta + '</span></span>' +
+              '<!-- TITLE: временно, название пришлёт Алёна --><span class="work-title" style="display:block">' + escapeWork(item.title) + '</span>' +
+              '<span class="work-footer"><span class="work-link">▶ Открыть</span></span>' +
             '</span>';
           card.addEventListener('click', function () { openPlayer(item, card); });
           grid.appendChild(card);
@@ -2792,16 +2703,47 @@
       }
 
       var filterBtns = document.querySelectorAll('.filter-btn');
+      var portfolioMore = document.getElementById('portfolioMore');
+      var activeCategory = 'all';
+      var visibleLimit = 12;
+
+      function renderPortfolio() {
+        var matched = 0;
+        document.querySelectorAll('#portfolioGrid .work-card').forEach(function (card) {
+          var match = activeCategory === 'all' || card.getAttribute('data-category') === activeCategory;
+          var show = match && matched < visibleLimit;
+          if (match) matched++;
+          card.classList.toggle('is-hidden', !show);
+          if (show) {
+            var img = card.querySelector('img[data-poster]');
+            if (img) {
+              img.src = VIDEO_BASE + img.getAttribute('data-poster');
+              img.removeAttribute('data-poster');
+            }
+          }
+        });
+        if (portfolioMore) portfolioMore.parentElement.hidden = matched <= visibleLimit;
+      }
+
       filterBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var category = btn.getAttribute('data-filter');
+          activeCategory = btn.getAttribute('data-filter');
+          visibleLimit = 12;
           filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-          document.querySelectorAll('.work-card').forEach(function (card) {
-            var show = category === 'all' || card.getAttribute('data-category') === category;
-            card.classList.toggle('is-hidden', !show);
-          });
+          renderPortfolio();
         });
       });
+
+      if (portfolioMore) portfolioMore.addEventListener('click', function () {
+        var before = document.querySelectorAll('#portfolioGrid .work-card:not(.is-hidden)').length;
+        visibleLimit += 12;
+        renderPortfolio();
+        if (portfolioMore.parentElement.hidden) {
+          var shown = document.querySelectorAll('#portfolioGrid .work-card:not(.is-hidden)');
+          if (shown[before]) shown[before].focus({preventScroll:true});
+        }
+      });
+      renderPortfolio();
 
       /* ===== 4. Плеер-модалка с блоком «Задача / Решение / Результат для клиента» ===== */
       var playerModal = document.getElementById('playerModal');
@@ -2864,8 +2806,22 @@
         if (preview.playing) preview.raf = window.requestAnimationFrame(previewTick);
       }
 
+      var currentPlayerItem = null;
+      function loadPlayerVideo() {
+        if (!currentPlayerItem || playerVideo.getAttribute('src')) return;
+        var mobile = !!(navigator.userAgentData && navigator.userAgentData.mobile) ||
+          window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+        var quality = window.innerWidth <= 768 || mobile ? '720' : '1080';
+        playerVideo.src = VIDEO_BASE + currentPlayerItem.id + '-' + quality + '.mp4';
+        playerVideo.load();
+      }
+
       function play() {
-        if (usingVideo) { playerVideo.play().catch(function () {}); return; }
+        if (usingVideo) {
+          loadPlayerVideo();
+          playerVideo.play().catch(function () {});
+          return;
+        }
         if (preview.time >= PREVIEW_DURATION) preview.time = 0;
         preview.playing = true;
         preview.last = performance.now();
@@ -2895,17 +2851,27 @@
         fillList(caseSolution, cs.solution);
         fillList(caseResult, cs.result);
 
-        usingVideo = !!item.src;
+        currentPlayerItem = item;
+        usingVideo = !!item.id;
+        var vertical = item.orientation === 'vertical';
         playerStage.classList.toggle('has-video', usingVideo);
-        if (usingVideo) {
-          playerVideo.src = item.src;
-        } else {
-          playerVideo.removeAttribute('src');
-        }
+        playerStage.classList.toggle('is-vertical', vertical);
+        playerModal.querySelector('.player-card').classList.toggle('is-vertical', vertical);
+        playerStage.style.setProperty('--video-ratio', item.width + ' / ' + item.height);
+        playerVideo.removeAttribute('src');
+        playerVideo.preload = 'none';
+        playerVideo.poster = VIDEO_BASE + item.id + '.jpg';
+        var playerCase = document.getElementById('playerCase');
+        if (playerCase) playerCase.hidden = !item.caseStudy;
         preview.playing = false;
         preview.time = 0;
         setPlayingUi(false);
-        renderProgress(0, usingVideo ? 0 : PREVIEW_DURATION);
+        var initialDuration = 0;
+        if (usingVideo) {
+          var parts = item.meta.split(':');
+          initialDuration = Number(parts[0]) * 60 + Number(parts[1]);
+        }
+        renderProgress(0, usingVideo ? initialDuration : PREVIEW_DURATION);
         playerModal.classList.add('is-open');
         document.body.classList.add('modal-open');
         closePlayerBtn.focus();
@@ -2915,7 +2881,8 @@
       function closePlayer() {
         if (!playerModal.classList.contains('is-open')) return;
         pause();
-        if (usingVideo) { playerVideo.removeAttribute('src'); playerVideo.load(); }
+        if (usingVideo) { playerVideo.pause(); playerVideo.removeAttribute('src'); playerVideo.removeAttribute('poster'); playerVideo.load(); }
+        currentPlayerItem = null;
         playerModal.classList.remove('is-open');
         document.body.classList.remove('modal-open');
         if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2929,6 +2896,7 @@
       playerSeek.addEventListener('input', function () {
         var p = Number(playerSeek.value) / 1000;
         if (usingVideo) {
+          loadPlayerVideo();
           if (playerVideo.duration) playerVideo.currentTime = p * playerVideo.duration;
         } else {
           preview.time = p * PREVIEW_DURATION;
